@@ -1,0 +1,9 @@
+<svg id="svg-logo-stacked" class="w-full max-w-[240px] h-auto" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="140" cy="64" r="52" fill="#0A0A0A"/>
+              <g fill="#FFFFFF" transform="translate(100, 32) scale(0.81)">
+                <path d="M4 4 H56 L49 18 H4 Z"/>
+                <path d="M4 25 H46 L39 39 H19 V68 H4 Z"/>
+                <path d="M63 4 H82 C97 4 104 14 104 26 C104 37 97 45 86 48 L103 68 H83 L66 46 H50 L57 32 H79 C84 32 88 29 88 25 C88 20 84 18 79 18 H56 Z"/>
+              </g>
+              <text x="140" y="152" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="30" letter-spacing="-0.8" fill="#0A0A0A">FounderRoles<tspan fill="#52525B">.in</tspan></text>
+            </svg>
