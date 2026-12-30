@@ -121,11 +121,12 @@ export function DossierOpportunities() {
 
   const handleExploreSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (role !== "All Roles") {
-      router.push(`/opportunities?category=${encodeURIComponent(role)}`);
-    } else {
-      router.push("/opportunities");
-    }
+    const params = new URLSearchParams();
+    if (role !== "All Roles") params.set("category", role);
+    if (location !== "All Locations") params.set("location", location);
+    if (query.trim()) params.set("q", query.trim());
+    const qs = params.toString();
+    router.push(qs ? `/opportunities?${qs}` : "/opportunities");
   };
 
   return (
@@ -149,7 +150,7 @@ export function DossierOpportunities() {
             href="/opportunities"
             className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#F4F4F5] hover:text-[#C25934] transition-colors"
           >
-            <span>VIEW FULL DIRECTORY (12 DEMO ROLES)</span>
+            <span>VIEW ALL VERIFIED ROLES</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

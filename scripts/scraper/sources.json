@@ -1,0 +1,40 @@
+{
+  "description": "Public ATS job board endpoints for FounderRoles.in Raw_Queue staging ingestion. Add Indian startups by appending entries with ats ('greenhouse' | 'lever' | 'ashby') and their public board slug.",
+  "sources": [
+    {
+      "company": "Razorpay",
+      "ats": "greenhouse",
+      "slug": "razorpaysoftwareprivatelimited",
+      "enabled": true,
+      "notes": "Indian fintech — Greenhouse public board"
+    },
+    {
+      "company": "Stripe",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "enabled": true,
+      "notes": "Global fintech with Bengaluru engineering & GTM teams"
+    },
+    {
+      "company": "Postman",
+      "ats": "greenhouse",
+      "slug": "postman",
+      "enabled": true,
+      "notes": "API platform founded in India — Greenhouse public board"
+    },
+    {
+      "company": "Linear",
+      "ats": "ashby",
+      "slug": "linear",
+      "enabled": true,
+      "notes": "Ashby public board example"
+    },
+    {
+      "company": "Plaid",
+      "ats": "lever",
+      "slug": "plaid",
+      "enabled": true,
+      "notes": "Lever public postings API example"
+    }
+  ]
+}
