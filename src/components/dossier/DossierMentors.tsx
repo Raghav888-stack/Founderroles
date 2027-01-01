@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, Quote } from "lucide-react";
 
 interface UnifiedMentorCard {
-  slug: string;
+  id: string;
+  targetRole: string;
   initials: string;
   name: string;
   role: string;
@@ -15,7 +16,8 @@ interface UnifiedMentorCard {
 
 const UNIFIED_MENTOR_CARDS: UnifiedMentorCard[] = [
   {
-    slug: "demo-chief-of-staff-b2b-saas",
+    id: "chief-of-staff",
+    targetRole: "Chief of Staff",
     initials: "AK",
     name: "Aarav K.",
     role: "Chief of Staff @ Peak XV-backed Startup",
@@ -24,7 +26,8 @@ const UNIFIED_MENTOR_CARDS: UnifiedMentorCard[] = [
       "Great early-stage teams rarely hire off standard resumes. We look for proof of work, crisp memos, and clear first-principles thinking.",
   },
   {
-    slug: "demo-head-of-growth-fintech",
+    id: "growth-gtm",
+    targetRole: "Growth & GTM",
     initials: "MR",
     name: "Meera R.",
     role: "Head of Growth @ Series A Fintech",
@@ -33,7 +36,8 @@ const UNIFIED_MENTOR_CARDS: UnifiedMentorCard[] = [
       "One sharp teardown of our onboarding funnel tells me more about a candidate's growth intuition than ten generic cover letters ever could.",
   },
   {
-    slug: "demo-founding-pmm-ai-devtools",
+    id: "product",
+    targetRole: "Product",
     initials: "KS",
     name: "Kabir S.",
     role: "Founding PMM @ AI DevTools Startup",
@@ -42,7 +46,8 @@ const UNIFIED_MENTOR_CARDS: UnifiedMentorCard[] = [
       "You don't need a fancy title to break into product marketing—rewrite a startup's positioning, talk to five users, and show your craft.",
   },
   {
-    slug: "demo-strategy-ops-lead-commerce",
+    id: "strategy-ops",
+    targetRole: "Strategy & Ops",
     initials: "AV",
     name: "Ananya V.",
     role: "Strategy & Ops Lead @ Scaling Commerce",
@@ -74,7 +79,7 @@ export function DossierMentors() {
             href="/mentorship"
             className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#F4F4F5] hover:text-[#C25934] transition-colors"
           >
-            <span>EXPLORE ALL MENTORS</span>
+            <span>JOIN MENTOR WAITLIST</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -83,7 +88,7 @@ export function DossierMentors() {
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {UNIFIED_MENTOR_CARDS.map((mentor) => (
             <article
-              key={mentor.slug}
+              key={mentor.id}
               className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-[#F8F9FA] p-5 sm:p-6 hover:border-[#0A0A0A] hover:bg-white dark:border-[#27272A] dark:bg-[#121215] dark:hover:border-[#F4F4F5] transition-all duration-200"
             >
               <div>
@@ -115,10 +120,12 @@ export function DossierMentors() {
                 </div>
               </div>
 
-              {/* 3. Card Footer Action */}
+              {/* 3. Card Footer Action -> Directly connects to /mentorship with track preselected */}
               <div className="mt-6 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <Link
-                  href={`/mentorship/${mentor.slug}`}
+                  href={`/mentorship?role=${encodeURIComponent(
+                    mentor.targetRole
+                  )}`}
                   className="inline-flex w-full items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#F4F4F5] group-hover:text-[#C25934] transition-colors"
                 >
                   <span>CONNECT WITH MENTOR</span>

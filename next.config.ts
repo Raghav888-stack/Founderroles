@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/mentors", destination: "/mentorship", permanent: false },
       { source: "/community", destination: "/#community", permanent: false },
-      { source: "/careers", destination: "/#careers", permanent: false },
     ];
   },
 };

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/SiteShell";
 import { CareerPathsCatalog } from "@/components/career-paths/CareerPathsCatalog";
 import { getAllCareerPaths } from "@/data/career-paths";
-import { getAllOpportunities } from "@/data/opportunities";
+import jobsData from "@/data/jobs.json";
 import { ROLE_CATEGORIES, type RoleCategory } from "@/types/opportunity";
 
 export const metadata: Metadata = {
@@ -14,14 +14,16 @@ export const metadata: Metadata = {
 
 export default function CareerPathsPage() {
   const paths = getAllCareerPaths();
-  const opportunities = getAllOpportunities();
 
   const counts = {} as Record<RoleCategory, number>;
   for (const cat of ROLE_CATEGORIES) {
     counts[cat] = 0;
   }
-  for (const opp of opportunities) {
-    counts[opp.category] = (counts[opp.category] ?? 0) + 1;
+  for (const job of jobsData) {
+    const key = job.category as RoleCategory;
+    if (key in counts) {
+      counts[key] = (counts[key] ?? 0) + 1;
+    }
   }
 
   return (

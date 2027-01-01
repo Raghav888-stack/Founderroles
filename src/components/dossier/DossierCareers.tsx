@@ -1,12 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-
-interface DossierCareersProps {
-  onCheckJobDescription: () => void;
-  onApplyNow: () => void;
-}
 
 const ROLE_HIGHLIGHTS = [
   {
@@ -23,10 +19,7 @@ const ROLE_HIGHLIGHTS = [
   },
 ];
 
-export function DossierCareers({
-  onCheckJobDescription,
-  onApplyNow,
-}: DossierCareersProps) {
+export function DossierCareers() {
   return (
     <section
       id="careers"
@@ -67,25 +60,23 @@ export function DossierCareers({
                 access.
               </p>
 
-              {/* Action Row */}
+              {/* Action Row — links directly to /careers and /careers#apply */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={onCheckJobDescription}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:text-[#09090B] dark:hover:bg-white active:scale-[0.98] transition-all cursor-pointer"
+                <Link
+                  href="/careers"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:text-[#09090B] dark:hover:bg-white active:scale-[0.98] transition-all"
                 >
                   <span>Check Job Description</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                </Link>
 
-                <button
-                  type="button"
-                  onClick={onApplyNow}
-                  className="group inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-5 py-3.5 text-sm font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#F4F4F5] transition-all cursor-pointer"
+                <Link
+                  href="/careers#apply"
+                  className="group inline-flex items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-5 py-3.5 text-sm font-semibold text-[#0A0A0A] hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#F4F4F5] transition-all"
                 >
                   <span>Apply Now</span>
                   <ArrowUpRight className="h-4 w-4 text-[#C25934] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+                </Link>
               </div>
             </div>
 

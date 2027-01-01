@@ -7,7 +7,8 @@ import {
   getAllCareerPaths,
   getCareerPathBySlug,
 } from "@/data/career-paths";
-import { getAllOpportunities } from "@/data/opportunities";
+import jobsData from "@/data/jobs.json";
+import type { SimpleJob } from "@/components/RolesBoard";
 
 interface CareerPathPageProps {
   params: Promise<{ slug: string }>;
@@ -37,6 +38,13 @@ export async function generateMetadata({
   };
 }
 
+const TRACK_TO_JOB_CATEGORY: Record<string, string> = {
+  "Founder's Office": "Founder's Office",
+  "Chief of Staff": "Founder's Office",
+  "Growth & GTM": "Growth & GTM",
+  "Business Development": "Growth & GTM",
+};
+
 export default async function CareerPathDetailPage({
   params,
 }: CareerPathPageProps) {
@@ -47,10 +55,12 @@ export default async function CareerPathDetailPage({
     notFound();
   }
 
-  const allOpportunities = getAllOpportunities();
-  const relatedOpportunities = allOpportunities.filter(
-    (opp) => opp.category === careerPath.category
-  );
+  const allJobs: SimpleJob[] = jobsData;
+  const mappedCategory = TRACK_TO_JOB_CATEGORY[careerPath.category];
+  const relatedJobs = mappedCategory
+    ? allJobs.filter((job) => job.category === mappedCategory).slice(0, 4)
+    : [];
+
   const otherPaths = getAllCareerPaths().filter(
     (p) => p.slug !== careerPath.slug
   );
@@ -59,7 +69,7 @@ export default async function CareerPathDetailPage({
     <SiteShell>
       <CareerPathDetailView
         careerPath={careerPath}
-        relatedOpportunities={relatedOpportunities}
+        relatedJobs={relatedJobs}
         otherPaths={otherPaths}
       />
     </SiteShell>

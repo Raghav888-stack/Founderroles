@@ -34,11 +34,22 @@ const TARGET_ROLES = [
   "Business Dev",
 ];
 
-export function MentorWaitlistView() {
+interface MentorWaitlistViewProps {
+  initialTargetRole?: string;
+}
+
+export function MentorWaitlistView({
+  initialTargetRole,
+}: MentorWaitlistViewProps = {}) {
+  const resolvedInitialRole =
+    initialTargetRole && TARGET_ROLES.includes(initialTargetRole)
+      ? initialTargetRole
+      : TARGET_ROLES[0];
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [experienceLevel, setExperienceLevel] = useState(EXPERIENCE_LEVELS[0]);
-  const [targetRole, setTargetRole] = useState(TARGET_ROLES[0]);
+  const [targetRole, setTargetRole] = useState(resolvedInitialRole);
   const [helpNeeded, setHelpNeeded] = useState("");
 
   const [submitting, setSubmitting] = useState(false);

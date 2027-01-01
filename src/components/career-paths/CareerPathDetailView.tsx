@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -11,20 +11,18 @@ import {
   Compass,
   FolderGit2,
   Lightbulb,
+  MapPin,
   Sparkles,
   Users,
   Wrench,
 } from "lucide-react";
 import type { CareerPathDetail } from "@/types/career-path";
-import type { Opportunity } from "@/types/opportunity";
+import type { SimpleJob } from "@/components/RolesBoard";
 import { LearningRoadmap } from "./LearningRoadmap";
-import { OpportunityCard } from "@/components/opportunities/OpportunityCard";
-
-const SAVED_STORAGE_KEY = "founderroles_saved_opportunities_v1";
 
 interface CareerPathDetailViewProps {
   careerPath: CareerPathDetail;
-  relatedOpportunities: Opportunity[];
+  relatedJobs: SimpleJob[];
   otherPaths: CareerPathDetail[];
 }
 
@@ -43,37 +41,9 @@ const OUTLINE_LINKS = [
 
 export function CareerPathDetailView({
   careerPath,
-  relatedOpportunities,
+  relatedJobs,
   otherPaths,
 }: CareerPathDetailViewProps) {
-  const [savedIds, setSavedIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(SAVED_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setSavedIds(parsed);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const toggleSave = (id: string) => {
-    setSavedIds((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : [...prev, id];
-      try {
-        window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
-  };
-
   return (
     <>
       {/* ARCHITECTURAL HERO */}
@@ -154,11 +124,11 @@ export function CareerPathDetailView({
               </div>
               <div className="pt-3 border-t border-[#E4E4E7] dark:border-[#27272A]">
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                  Demo Roles on FounderRoles
+                  Verified Roles on FounderRoles
                 </p>
                 <p className="mt-0.5 font-mono text-sm font-semibold text-[#C25934]">
-                  {relatedOpportunities.length} related{" "}
-                  {relatedOpportunities.length === 1 ? "listing" : "listings"}
+                  {relatedJobs.length} live{" "}
+                  {relatedJobs.length === 1 ? "listing" : "listings"}
                 </p>
               </div>
             </div>
@@ -482,7 +452,7 @@ export function CareerPathDetailView({
                       Related Opportunities on FounderRoles
                     </span>
                     <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A] dark:text-white">
-                      {careerPath.title} Roles (Demo Preview)
+                      Verified {careerPath.title} Roles
                     </h2>
                   </div>
 
@@ -497,15 +467,52 @@ export function CareerPathDetailView({
                   </Link>
                 </div>
 
-                {relatedOpportunities.length > 0 ? (
+                {relatedJobs.length > 0 ? (
                   <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {relatedOpportunities.map((opp) => (
-                      <OpportunityCard
-                        key={opp.id}
-                        opportunity={opp}
-                        isSaved={savedIds.includes(opp.id)}
-                        onToggleSave={toggleSave}
-                      />
+                    {relatedJobs.map((job) => (
+                      <article
+                        key={job.id}
+                        className="group flex flex-col justify-between rounded-xl border border-[#E4E4E7] bg-white p-5 hover:border-[#0A0A0A] dark:border-[#27272A] dark:bg-[#121215] dark:hover:border-[#F4F4F5] transition-all"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded border border-[#E4E4E7] bg-[#F8F9FA] dark:border-[#27272A] dark:bg-[#09090B] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#F4F4F5]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#C25934]" />
+                              {job.category}
+                            </span>
+                            <span className="font-mono text-[10.5px] text-[#52525B] dark:text-[#A1A1AA]">
+                              {job.experience}
+                            </span>
+                          </div>
+                          <h3 className="mt-3 font-display text-lg font-bold text-[#0A0A0A] dark:text-white">
+                            {job.role}
+                          </h3>
+                          <p className="mt-0.5 text-sm font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                            {job.company}
+                          </p>
+                          <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3.5 w-3.5" />
+                              {job.location}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[#0A0A0A] dark:text-[#F4F4F5]">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#C25934]" />
+                              {job.compensation}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mt-4 pt-3.5 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-end">
+                          <a
+                            href={job.applyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#27272A] dark:bg-[#F4F4F5] dark:text-[#09090B] dark:hover:bg-white transition-colors"
+                          >
+                            <span>Apply Direct</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </article>
                     ))}
                   </div>
                 ) : (

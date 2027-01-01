@@ -9,10 +9,21 @@ export const metadata: Metadata = {
     "Join the FounderRoles.in Mentor Waitlist to connect with active startup operators across Founder's Office, Chief of Staff, Growth & GTM, Product, and Strategy.",
 };
 
-export default function MentorshipPage() {
+interface MentorshipPageProps {
+  searchParams: Promise<{
+    role?: string;
+  }>;
+}
+
+export default async function MentorshipPage({
+  searchParams,
+}: MentorshipPageProps) {
+  const params = await searchParams;
+  const initialRole = params?.role?.trim();
+
   return (
     <SiteShell>
-      <MentorWaitlistView />
+      <MentorWaitlistView initialTargetRole={initialRole} />
     </SiteShell>
   );
 }

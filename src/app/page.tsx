@@ -42,17 +42,10 @@ export default function HomePage() {
         />
 
         {/* 6. Section 4: 04 / CAREERS AT FOUNDERROLES.IN — Hiring Campus Ambassadors */}
-        <DossierCareers
-          onCheckJobDescription={() =>
-            setActiveModal({ type: "ambassador-jd" })
-          }
-          onApplyNow={() => setActiveModal({ type: "ambassador" })}
-        />
+        <DossierCareers />
 
         {/* 7. Section 5: 05 / RESOURCES — Bento Dossier Grid */}
-        <DossierResources
-          onOpenResource={(item) => setActiveModal({ type: "resource", item })}
-        />
+        <DossierResources />
       </main>
 
       {/* 8. Global Footer: Connect With Us */}

@@ -37,7 +37,7 @@ const ROW_ONE_ROLES: MarqueeRoleCard[] = [
     title: "Founder's Office",
     tagPrimary: "0–2 YRS",
     tagSecondary: "ZERO-TO-ONE",
-    href: "/career-paths/founders-office",
+    href: "/opportunities?category=Founder%27s+Office",
     icon: Compass,
   },
   {
@@ -51,7 +51,7 @@ const ROW_ONE_ROLES: MarqueeRoleCard[] = [
     title: "Growth & GTM",
     tagPrimary: "0–2 YRS",
     tagSecondary: "DEMAND LOOP",
-    href: "/career-paths/growth-gtm",
+    href: "/opportunities?category=Growth+%26+GTM",
     icon: TrendingUp,
   },
   {
@@ -75,14 +75,14 @@ const ROW_TWO_ROLES: MarqueeRoleCard[] = [
     title: "Business Development",
     tagPrimary: "0–2 YRS",
     tagSecondary: "PARTNERSHIPS",
-    href: "/career-paths/business-development",
+    href: "/opportunities?category=Growth+%26+GTM",
     icon: Handshake,
   },
   {
     title: "Founding Generalist",
     tagPrimary: "0–2 YRS",
     tagSecondary: "HIGH AGENCY",
-    href: "/career-paths/founders-office",
+    href: "/opportunities?category=Founder%27s+Office",
     icon: Rocket,
   },
   {

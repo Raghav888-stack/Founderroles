@@ -4,11 +4,11 @@ import React, { useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Briefcase,
+  CheckCircle2,
   MapPin,
   RotateCcw,
   Search,
   SearchX,
-  Wallet,
   X,
 } from "lucide-react";
 
@@ -26,16 +26,22 @@ export interface SimpleJob {
 interface RolesBoardProps {
   initialJobs: SimpleJob[];
   initialCategory?: string;
+  initialLocation?: string;
   initialQuery?: string;
 }
+
+const LOCATION_PILLS = ["All", "Bengaluru", "Remote", "Hyderabad"] as const;
 
 export function RolesBoard({
   initialJobs,
   initialCategory = "All",
+  initialLocation = "All",
   initialQuery = "",
 }: RolesBoardProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<string>(initialCategory);
+  const [selectedLocation, setSelectedLocation] =
+    useState<string>(initialLocation);
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
 
   const categories = useMemo(() => {
@@ -47,6 +53,12 @@ export function RolesBoard({
     const q = searchQuery.trim().toLowerCase();
     return initialJobs.filter((job) => {
       if (selectedCategory !== "All" && job.category !== selectedCategory) {
+        return false;
+      }
+      if (
+        selectedLocation !== "All" &&
+        !job.location.toLowerCase().includes(selectedLocation.toLowerCase())
+      ) {
         return false;
       }
       if (q) {
@@ -64,13 +76,16 @@ export function RolesBoard({
       }
       return true;
     });
-  }, [initialJobs, selectedCategory, searchQuery]);
+  }, [initialJobs, selectedCategory, selectedLocation, searchQuery]);
 
   const hasActiveFilters =
-    selectedCategory !== "All" || searchQuery.trim().length > 0;
+    selectedCategory !== "All" ||
+    selectedLocation !== "All" ||
+    searchQuery.trim().length > 0;
 
   const handleReset = () => {
     setSelectedCategory("All");
+    setSelectedLocation("All");
     setSearchQuery("");
   };
 
@@ -97,8 +112,8 @@ export function RolesBoard({
 
               <p className="mt-4 text-base sm:text-[17px] leading-[1.68] text-[#52525B] dark:text-[#A1A1AA]">
                 Curated early-career startup mandates across Founder&apos;s
-                Office, Growth &amp; GTM, Strategy &amp; Ops, and Chief of
-                Staff—direct apply links, zero aggregator clutter.
+                Office and Growth &amp; GTM—direct verified apply links, zero
+                aggregator clutter.
               </p>
             </div>
 
@@ -106,7 +121,7 @@ export function RolesBoard({
               <span className="h-1.5 w-1.5 rounded-full bg-[#C25934]" />
               <span>
                 {filteredJobs.length}{" "}
-                {filteredJobs.length === 1 ? "OPEN ROLE" : "OPEN ROLES"}
+                {filteredJobs.length === 1 ? "VERIFIED ROLE" : "VERIFIED ROLES"}
               </span>
             </div>
           </div>
@@ -136,19 +151,56 @@ export function RolesBoard({
             </div>
           </div>
 
-          {/* CATEGORY FILTER PILLS */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          {/* CATEGORY + LOCATION FILTER PILLS */}
+          <div className="mt-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA] mr-1">
+                  Track
+                </span>
+                {categories.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat)}
+                      aria-pressed={active}
+                      className={`rounded-lg border px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-all cursor-pointer ${
+                        active
+                          ? "border-[#0A0A0A] bg-[#0A0A0A] text-white dark:border-[#F4F4F5] dark:bg-[#F4F4F5] dark:text-[#09090B]"
+                          : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#A1A1AA] dark:hover:border-[#F4F4F5] dark:hover:text-[#F4F4F5]"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C25934] hover:underline cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Reset filters</span>
+                </button>
+              )}
+            </div>
+
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#52525B] dark:text-[#A1A1AA] mr-1">
-                Category
+                Location
               </span>
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
+              {LOCATION_PILLS.map((loc) => {
+                const active = selectedLocation === loc;
                 return (
                   <button
-                    key={cat}
+                    key={loc}
                     type="button"
-                    onClick={() => setSelectedCategory(cat)}
+                    onClick={() => setSelectedLocation(loc)}
                     aria-pressed={active}
                     className={`rounded-lg border px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] transition-all cursor-pointer ${
                       active
@@ -156,22 +208,11 @@ export function RolesBoard({
                         : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#121215] dark:text-[#A1A1AA] dark:hover:border-[#F4F4F5] dark:hover:text-[#F4F4F5]"
                     }`}
                   >
-                    {cat}
+                    {loc}
                   </button>
                 );
               })}
             </div>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C25934] hover:underline cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>Reset filters</span>
-              </button>
-            )}
           </div>
         </div>
       </section>
@@ -188,8 +229,8 @@ export function RolesBoard({
                 No matching roles found
               </h2>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                Try clearing your search query or switching back to all
-                categories to explore every open listing.
+                Try clearing your search query or resetting the track and
+                location filters to explore every verified listing.
               </p>
               <button
                 type="button"
@@ -230,14 +271,14 @@ export function RolesBoard({
                         {job.company}
                       </p>
 
-                      {/* Location & Compensation */}
+                      {/* Location & Verification */}
                       <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-lg border border-[#E4E4E7] bg-[#F8F9FA] dark:border-[#27272A] dark:bg-[#09090B] p-3.5 font-mono text-xs">
                         <div className="flex items-center gap-2 text-[#52525B] dark:text-[#A1A1AA]">
                           <MapPin className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{job.location}</span>
                         </div>
                         <div className="flex items-center gap-2 font-semibold text-[#0A0A0A] dark:text-white">
-                          <Wallet className="h-3.5 w-3.5 shrink-0 text-[#C25934]" />
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C25934]" />
                           <span className="truncate">{job.compensation}</span>
                         </div>
                       </div>

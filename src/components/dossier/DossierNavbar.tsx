@@ -15,6 +15,7 @@ const GLOBAL_NAV_LINKS = [
   { label: "Opportunities", href: "/opportunities", matchPrefix: "/opportunities" },
   { label: "Mentors", href: "/mentorship", matchPrefix: "/mentorship" },
   { label: "Competitions", href: "/competitions", matchPrefix: "/competitions" },
+  { label: "Careers", href: "/careers", matchPrefix: "/careers" },
   { label: "Resources", href: "/resources", matchPrefix: "/resources" },
   { label: "About", href: "/about", matchPrefix: "/about" },
 ];
