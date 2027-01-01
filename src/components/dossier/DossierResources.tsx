@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export interface DossierResourceItem {
@@ -92,10 +93,19 @@ export function DossierResources({ onOpenResource }: DossierResourcesProps) {
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            Field notes, playbooks, and templates written in plain operator
-            language—no academic fluff.
-          </p>
+          <div className="flex flex-col sm:items-end gap-2">
+            <p className="max-w-md text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+              Field notes, playbooks, and templates written in plain operator
+              language—no academic fluff.
+            </p>
+            <Link
+              href="/resources"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] dark:text-[#F4F4F5] hover:text-[#C25934] transition-colors"
+            >
+              <span>VIEW ALL ARTICLES</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Architectural Bento Grid (12 cols: 7+5 / 5+7) */}

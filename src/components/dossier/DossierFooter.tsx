@@ -12,9 +12,10 @@ interface DossierFooterProps {
 const CENTER_LINKS = [
   { label: "Opportunities", href: "/opportunities" },
   { label: "Mentors", href: "/mentorship" },
-  { label: "Community", href: "/#community" },
+  { label: "Competitions", href: "/competitions" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
   { label: "Careers", href: "/#careers" },
-  { label: "Resources", href: "/#resources" },
 ];
 
 export function DossierFooter({ onJoinWhatsApp }: DossierFooterProps) {

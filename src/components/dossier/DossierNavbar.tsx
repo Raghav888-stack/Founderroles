@@ -14,9 +14,9 @@ interface DossierNavbarProps {
 const GLOBAL_NAV_LINKS = [
   { label: "Opportunities", href: "/opportunities", matchPrefix: "/opportunities" },
   { label: "Mentors", href: "/mentorship", matchPrefix: "/mentorship" },
-  { label: "Community", href: "/#community", matchPrefix: null },
-  { label: "Careers", href: "/#careers", matchPrefix: null },
-  { label: "Resources", href: "/#resources", matchPrefix: null },
+  { label: "Competitions", href: "/competitions", matchPrefix: "/competitions" },
+  { label: "Resources", href: "/resources", matchPrefix: "/resources" },
+  { label: "About", href: "/about", matchPrefix: "/about" },
 ];
 
 export function DossierNavbar({ onJoinCommunity }: DossierNavbarProps) {

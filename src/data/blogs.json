@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "what-actually-happens-inside-a-founders-office",
+    "category": "PLAYBOOK",
+    "title": "What Actually Happens Inside a Founder's Office?",
+    "readTime": "4 min read",
+    "publishedDate": "Jan 2027",
+    "excerpt": "Beyond the buzzword: how early-stage founders delegate ambiguity, what week one really looks like, and how to separate high-leverage roles from glorified admin work.",
+    "takeaways": [
+      "True Founder's Office roles sit on revenue, product pilots, hiring pipelines, and board/investor synthesis—not calendar scheduling.",
+      "Writing crisp 1-page memos is the #1 daily superpower that earns founder trust fast.",
+      "Ask what projects the last Founder's Office hire graduated into before accepting an offer."
+    ],
+    "sections": [
+      {
+        "heading": "Why Founders Create a Founder's Office",
+        "paragraphs": [
+          "Between 10 and 60 employees, a startup hits a painful operational gap: the founders have ten mission-critical initiatives—launching a second product wedge, fixing onboarding drop-off, preparing a Series A data room, hiring a founding sales lead—but no dedicated VP to own each one yet.",
+          "A Founder's Office Associate exists to absorb that ambiguity. You become an extension of the founder's execution bandwidth, spinning up 0→1 systems quickly and handing them off once they stabilize."
+        ]
+      },
+      {
+        "heading": "What a Real Week One Looks Like",
+        "paragraphs": [
+          "Expect minimal hand-holding and maximum context. On Monday you might shadow five enterprise customer calls and synthesize recurring objections into a 1-page Notion doc. By Wednesday you're auditing activation cohorts in a spreadsheet ahead of an investor update. By Friday you're coordinating a pilot rollout with engineering.",
+          "The fastest way to succeed is closing loops proactively: never leave a founder wondering where a thread stands."
+        ]
+      },
+      {
+        "heading": "Green Flags vs. Red Flags in Interviews",
+        "paragraphs": [
+          "Green flag: the founder names 2–3 concrete 90-day business bottlenecks you will own and shows how you'll sit in weekly leadership reviews. Red flag: the job description focuses mostly on travel booking, inbox triage, and social media posting with zero metrics ownership."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-break-into-chief-of-staff-roles",
+    "category": "GUIDE",
+    "title": "How to Break Into Chief of Staff Roles (0–3 Years)",
+    "readTime": "5 min read",
+    "publishedDate": "Jan 2027",
+    "excerpt": "A realistic playbook for early-career builders aiming to become an executive force multiplier—from earning early operating scars to building board-ready proof of work.",
+    "takeaways": [
+      "Start with 12–18 months in a Seed Founder's Office, BizOps, or high-agency GTM role if you're fresh out of college.",
+      "Build a small portfolio of executive artifacts: a mock quarterly board narrative, a 1-page decision memo, and an OKR operating cadence.",
+      "Optimize for founder trust, low ego, and influence without formal authority."
+    ],
+    "sections": [
+      {
+        "heading": "Founder's Office vs. Chief of Staff",
+        "paragraphs": [
+          "While the two titles are sometimes used interchangeably at Seed stage, a true Series A/B Chief of Staff operates at the leadership-team level. Beyond executing special projects, you run executive cadence, prepare quarterly board packages, surface cross-functional conflicts early, and protect the CEO's decision focus."
+        ]
+      },
+      {
+        "heading": "The Cleanest 0–3 Year Entry Path",
+        "paragraphs": [
+          "Freshers rarely step straight into a Series B Chief of Staff seat, but you can engineer a fast ramp: join a 15–30 person Seed startup in the Founder's Office, own measurable commercial or operational outcomes for 12–18 months, and either grow into Chief of Staff internally or transition to a Series A/B team with real operating proof."
+        ]
+      },
+      {
+        "heading": "How to Stand Out Before Interview Day",
+        "paragraphs": [
+          "Send the founder a tight, structured 1-page note identifying one strategic leverage point for their stage (e.g., expansion unit economics or customer activation) alongside a crisp executive summary of two end-to-end projects you've shipped."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "5-cold-outreach-templates-founders-reply-to",
+    "category": "TEMPLATES",
+    "title": "5 Cold Outreach Templates Founders Actually Reply To",
+    "readTime": "4 min read",
+    "publishedDate": "Jan 2027",
+    "excerpt": "Stop sending generic 'looking for opportunities' DMs. Use these concise, under-120-word cold email and LinkedIn templates built around real proof of work.",
+    "takeaways": [
+      "Keep every cold message under 120 words—busy founders read emails on their phones between meetings.",
+      "Lead with a specific observation about their product, pricing, or GTM—never with your degree or CGPA.",
+      "Attach a 1-page teardown or 2-minute Loom link and ask for a low-friction 10-minute chat."
+    ],
+    "sections": [
+      {
+        "heading": "Template 1: The Onboarding Teardown (Founder's Office / Growth)",
+        "paragraphs": [
+          "Subject: Quick onboarding idea for [Startup Name]\n\nHi [Founder], I signed up for [Product] yesterday and noticed two drop-off points between account setup and first activation. I put together a quick 1-page breakdown + 3 testable fixes here: [Notion/Loom Link]. I'm an early-career operator looking to join a lean Seed/Series A team in Founder's Office or Growth—open to a 10-min chat this week?"
+        ]
+      },
+      {
+        "heading": "Template 2: The Post-Fundraise Congratulation (Chief of Staff / Strategy)",
+        "paragraphs": [
+          "Subject: Congrats on the [Series A] — 1 idea on [Metric/Market]\n\nHi [Founder], congrats on the raise. Scaling from [X] to [Y] usually creates messy handoffs between GTM and Ops. At [Previous Project/Internship], I built the KPI dashboard and onboarding SOP that cut turnaround time by 30%. Would love to help take 0→1 projects off your plate—happy to send a 30-day sprint outline if helpful."
+        ]
+      },
+      {
+        "heading": "Template 3–5: Outbound Sample, PMM Rewrite & Short Follow-Up",
+        "paragraphs": [
+          "For GTM roles, send a Google Sheet with 15 enriched ICP prospects and a 2-line outbound angle tailored to their product. For Product Marketing, rewrite their hero headline and comparison section side-by-side in Notion.",
+          "Always send one polite 2-line bump 4 days later: 'Hi [Founder] — floating this back up in case it got buried. Happy to run a quick unpaid 2-hour test task to prove speed if you're hiring for [Role].'"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "how-to-win-startup-case-competitions",
+    "category": "STRATEGY",
+    "title": "How to Win Startup Case Competitions (And Turn Them Into Interviews)",
+    "readTime": "5 min read",
+    "publishedDate": "Jan 2027",
+    "excerpt": "Most student case decks fail because they read like textbooks. Here is how to structure operator-grade submissions that impress founders and convert into real interviews.",
+    "takeaways": [
+      "Answer the question on Slide 1 with a quantified executive summary—never bury your thesis on Slide 12.",
+      "Anchor every recommendation in real unit economics, customer interviews, and realistic 30-60-90 day execution.",
+      "Repurpose your winning deck as a public proof-of-work artifact in cold outreach to similar startups."
+    ],
+    "sections": [
+      {
+        "heading": "Think Like an Operator, Not a Textbook",
+        "paragraphs": [
+          "Judges and startup founders see dozens of decks filled with generic SWOT matrices and lofty TAM numbers. Stand out immediately by interviewing 5–8 real target users over 24 hours, quoting their exact friction points, and tying every proposed lever to CAC, activation lift, or gross margin."
+        ]
+      },
+      {
+        "heading": "The High-Signal 7-Slide Architecture",
+        "paragraphs": [
+          "1. Executive Summary (the full answer upfront). 2. Root-Cause Diagnosis (data + user quotes). 3. Strategic Options & Trade-Offs. 4. Recommended Playbook. 5. Unit Economics & Quantified Impact. 6. 30-60-90 Day Rollout & Owners. 7. Key Risks & Mitigations."
+        ]
+      },
+      {
+        "heading": "Turning Case Decks Into Startup Interviews",
+        "paragraphs": [
+          "Even if you don't finish #1, your finished deck is a goldmine. Strip any confidential prompt data, polish it into a clean public PDF/Notion link, and share it directly with founders and hiring leads in that exact industry—it immediately proves how you think under real business constraints."
+        ]
+      }
+    ]
+  }
+]

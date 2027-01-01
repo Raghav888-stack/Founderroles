@@ -1,21 +1,18 @@
 import React from "react";
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/SiteShell";
-import { MentorDirectory } from "@/components/mentorship/MentorDirectory";
-import { getAllMentors } from "@/data/mentors";
+import { MentorWaitlistView } from "@/components/mentorship/MentorWaitlistView";
 
 export const metadata: Metadata = {
   title: "Mentorship — FounderRoles.in",
   description:
-    "Learn from people who are building. Get guidance, practical insights and career direction from experienced professionals and startup operators.",
+    "Join the FounderRoles.in Mentor Waitlist to connect with active startup operators across Founder's Office, Chief of Staff, Growth & GTM, Product, and Strategy.",
 };
 
 export default function MentorshipPage() {
-  const mentors = getAllMentors();
-
   return (
     <SiteShell>
-      <MentorDirectory mentors={mentors} />
+      <MentorWaitlistView />
     </SiteShell>
   );
 }
