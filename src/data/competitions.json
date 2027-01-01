@@ -1,38 +1,5 @@
 [
   {
-    "id": "comp-001",
-    "title": "National GTM Case Challenge",
-    "organizer": "IIM Bangalore / Startup X",
-    "deadline": "15 Jan 2027",
-    "prizePool": "₹50,000 + PPI",
-    "eligibility": "Undergrad & Early Career",
-    "type": "Case Competition",
-    "summary": "Design a 90-day zero-to-one Go-To-Market launch strategy for a B2B SaaS product expanding across India's mid-market.",
-    "registerUrl": "https://example.com/competitions/national-gtm-case-challenge"
-  },
-  {
-    "id": "comp-002",
-    "title": "Founder's Office Strategy Sprint",
-    "organizer": "Indian Operator Collective",
-    "deadline": "28 Jan 2027",
-    "prizePool": "₹75,000 + Founder Interviews",
-    "eligibility": "Final-Year Students & 0–2 Yrs",
-    "type": "Business Competition",
-    "summary": "Solve a real Seed-stage unit economics & expansion bottleneck in 48 hours and present a 5-slide executive memo to active founders.",
-    "registerUrl": "https://example.com/competitions/founders-office-strategy-sprint"
-  },
-  {
-    "id": "comp-003",
-    "title": "Fintech Growth & Onboarding Teardown",
-    "organizer": "Series A Fintech Guild",
-    "deadline": "10 Feb 2027",
-    "prizePool": "₹40,000 + Paid Internship Fast-Track",
-    "eligibility": "Open to All Builders (0–3 Yrs)",
-    "type": "Case Competition",
-    "summary": "Audit a live B2B payments onboarding funnel, pinpoint activation drop-offs, and propose 3 high-ROI product and growth experiments.",
-    "registerUrl": "https://example.com/competitions/fintech-growth-teardown"
-  },
-  {
     "id": "comp-004",
     "title": "Indian Case Challenge 2027",
     "organizer": "IIT Kharagpur – Business Club",
