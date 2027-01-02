@@ -1,63 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import jobsData from "@/data/jobs.json";
+import type { SimpleJob } from "@/types/opportunity";
+import { useSavedRoles } from "@/hooks/useSavedRoles";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { DossierNavbar } from "@/components/dossier/DossierNavbar";
-import { DossierHero } from "@/components/dossier/DossierHero";
-import { DossierOpportunities } from "@/components/dossier/DossierOpportunities";
-import { DossierMentors } from "@/components/dossier/DossierMentors";
-import { DossierCommunity } from "@/components/dossier/DossierCommunity";
-import { DossierCareers } from "@/components/dossier/DossierCareers";
-import { DossierResources } from "@/components/dossier/DossierResources";
 import { DossierFooter } from "@/components/dossier/DossierFooter";
 import {
   DossierModal,
   type DossierModalState,
 } from "@/components/dossier/DossierModal";
+import { RoleQuickViewDrawer } from "@/components/opportunities/RoleQuickViewDrawer";
+import { KineticHero } from "@/components/home/KineticHero";
+import { ManifestoScrub } from "@/components/home/ManifestoScrub";
+import { PinnedOpportunities } from "@/components/home/PinnedOpportunities";
+import { TrackAccordion } from "@/components/home/TrackAccordion";
+import { CommunityBento } from "@/components/home/CommunityBento";
+import { ActionBand } from "@/components/home/ActionBand";
+
+const VERIFIED_JOBS: SimpleJob[] = jobsData;
 
 export default function HomePage() {
   const [activeModal, setActiveModal] = useState<DossierModalState>(null);
+  const [quickViewJob, setQuickViewJob] = useState<SimpleJob | null>(null);
+  const { savedIds, toggleSave, isSaved } = useSavedRoles();
+
+  const featuredJobs = useMemo(() => {
+    const pickIds = ["job-001", "job-003", "job-008", "job-007"];
+    const curated = pickIds
+      .map((id) => VERIFIED_JOBS.find((job) => job.id === id))
+      .filter((job): job is SimpleJob => Boolean(job));
+    return curated.length > 0 ? curated : VERIFIED_JOBS.slice(0, 4);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#0A0A0A] dark:bg-[#09090B] dark:text-[#F4F4F5] transition-colors duration-200">
-      {/* 1. Global Sticky Navigation Bar */}
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-[#F8F9FA] text-[#0A0A0A] dark:bg-[#0A0A0A] dark:text-[#F8F9FA] transition-colors duration-200">
+      <ScrollProgressBar />
+      <div className="ambient-grain" aria-hidden="true" />
+
       <DossierNavbar
         onJoinCommunity={() => setActiveModal({ type: "whatsapp" })}
       />
 
-      <main>
-        {/* 2. Hero Section + Scroll-Triggered Parallax Role Marquee */}
-        <DossierHero
+      <main className="w-full max-w-full overflow-x-clip">
+        <KineticHero
+          featuredJobs={featuredJobs}
+          onJoinCommunity={() => setActiveModal({ type: "whatsapp" })}
+          onQuickView={(job) => setQuickViewJob(job)}
+        />
+
+        <ManifestoScrub />
+
+        <PinnedOpportunities
+          jobs={VERIFIED_JOBS}
+          savedIds={savedIds}
+          isSaved={isSaved}
+          onToggleSave={toggleSave}
+          onQuickView={(job) => setQuickViewJob(job)}
+        />
+
+        <TrackAccordion />
+
+        <CommunityBento
           onJoinCommunity={() => setActiveModal({ type: "whatsapp" })}
         />
 
-        {/* 3. Section 1: 01 / OPPORTUNITIES — Interactive Search & Live Role Drops */}
-        <DossierOpportunities />
-
-        {/* 4. Section 2: 02 / MENTORSHIP — Unified Mentor Profile + Testimonial Cards */}
-        <DossierMentors />
-
-        {/* 5. Section 3: 03 / COMMUNITY — Obsidian Band + Animated 500+ Counter */}
-        <DossierCommunity
-          onJoinWhatsApp={() => setActiveModal({ type: "whatsapp" })}
+        <ActionBand
+          onJoinCommunity={() => setActiveModal({ type: "whatsapp" })}
         />
-
-        {/* 6. Section 4: 04 / CAREERS AT FOUNDERROLES.IN — Hiring Campus Ambassadors */}
-        <DossierCareers />
-
-        {/* 7. Section 5: 05 / RESOURCES — Bento Dossier Grid */}
-        <DossierResources />
       </main>
 
-      {/* 8. Global Footer: Connect With Us */}
       <DossierFooter
         onJoinWhatsApp={() => setActiveModal({ type: "whatsapp" })}
       />
 
-      {/* Interactive Dossier Modal */}
       <DossierModal
         modal={activeModal}
         onClose={() => setActiveModal(null)}
         onSwitchToAmbassadorApply={() => setActiveModal({ type: "ambassador" })}
+      />
+
+      <RoleQuickViewDrawer
+        job={quickViewJob}
+        onClose={() => setQuickViewJob(null)}
+        isSaved={quickViewJob ? isSaved(quickViewJob.id) : false}
+        onToggleSave={toggleSave}
       />
     </div>
   );

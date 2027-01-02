@@ -8,7 +8,7 @@ import {
   getCareerPathBySlug,
 } from "@/data/career-paths";
 import jobsData from "@/data/jobs.json";
-import type { SimpleJob } from "@/components/RolesBoard";
+import type { SimpleJob } from "@/types/opportunity";
 
 interface CareerPathPageProps {
   params: Promise<{ slug: string }>;

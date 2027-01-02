@@ -2,7 +2,8 @@ import React from "react";
 import type { Metadata } from "next";
 import jobsData from "@/data/jobs.json";
 import { SiteShell } from "@/components/SiteShell";
-import { RolesBoard, type SimpleJob } from "@/components/RolesBoard";
+import { RolesBoard } from "@/components/opportunities/RolesBoard";
+import type { SimpleJob } from "@/types/opportunity";
 
 export const metadata: Metadata = {
   title: "Opportunities — FounderRoles.in",

@@ -17,7 +17,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { CareerPathDetail } from "@/types/career-path";
-import type { SimpleJob } from "@/components/RolesBoard";
+import type { SimpleJob } from "@/types/opportunity";
 import { LearningRoadmap } from "./LearningRoadmap";
 
 interface CareerPathDetailViewProps {
