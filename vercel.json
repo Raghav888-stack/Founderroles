@@ -3,6 +3,6 @@
   "framework": "nextjs",
   "redirects": [
     { "source": "/mentors", "destination": "/mentorship", "permanent": false },
-    { "source": "/community", "destination": "/#community", permanent: false }
+    { "source": "/community", "destination": "/#community", "permanent": false }
   ]
 }
